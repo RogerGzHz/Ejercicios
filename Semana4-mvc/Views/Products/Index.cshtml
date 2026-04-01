@@ -1,0 +1,70 @@
+﻿<h2>Products List</h2>
+
+<a href="/Products/Create">Add Product</a>
+
+<table class="table table-condenced table-hover">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody id="productData">
+        @* @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Price</td>
+                <td>@item.Stock</td>
+                <td>
+                    <a href="/Products/Edit/@item.Id">
+                        <span class="glyphicon glyphicon-pencil"></span>    
+                    </a>
+
+                    <form method="post" action="/Products/Delete" style="display:inline;">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button class="btn btn-danger" type="submit">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        } *@
+    </tbody>
+</table>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function(){
+        getAllProducts();
+    });
+
+    function getAllProducts(){
+        fetch('/Products/GetAll')
+            .then(res => res.json())
+            .then(data => {
+                let dataTable = document.getElementById('productData');
+
+                dataTable.innerHTML = "";
+
+                data.forEach(product => {
+                    dataTable.innerHTML = `
+                        <tr>
+                            <td>${product.name}</td>
+                            <td>${product.price}</td>
+                            <td>${product.stock}</td>
+                            <td>
+                                <a href="/Products/Edit/${product.id}">
+                                    <span class="glyphicon glyphicon-pencil"></span>    
+                                </a>
+
+                                <form method="post" action="/Products/Delete" style="display:inline;">
+                                    <input type="hidden" name="id" value="${product.id}" />
+                                    <button class="btn btn-danger" type="submit">Eliminar</button>
+                                </form>
+                            </td>
+                        </tr>
+                    `
+                })
+            })
+    }
+</script>

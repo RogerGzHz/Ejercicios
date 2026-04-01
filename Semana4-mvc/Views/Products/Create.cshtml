@@ -1,0 +1,50 @@
+﻿@model Product
+
+<h2>Create Product</h2>
+
+<div class="container">
+    
+        <div class="row">
+            <div class="col-lg-4">
+                Name: <input id="name" name="Name" />
+            </div>
+            <div class="col-lg-4">
+                Price: <input id="price" type="number" name="Price" />
+            </div>
+            <div class="col-lg-4">
+                Stock: <input id="stock" type="number" name="Stock" />
+            </div>
+        </div>
+        <div class="row">
+            <div>
+                <button class="btn btn-primary" onclick="saveProduct()">Send</button>
+            </div>
+        </div>
+    
+    
+</div>
+
+<script>
+    function saveProduct(){
+        
+        let nameInput = document.getElementById('name').value;
+        let priceInput = document.getElementById('price').value;
+        let stockInput = document.getElementById('stock').value;
+        let data = {
+            name: nameInput,
+            price: priceInput,
+            stock: stockInput
+        };
+
+        fetch('/Products/Store', {
+            method:'POST',
+            body: data
+        }).then(res => res.json())
+        .then(response => {
+            window.location.href = "";
+        });
+
+        console.log(data);
+    }
+
+</script>
