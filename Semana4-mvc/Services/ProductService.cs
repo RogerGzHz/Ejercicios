@@ -1,10 +1,18 @@
-﻿using Semana4_mvc.Models;
+﻿using Semana4_mvc.Data;
+using Semana4_mvc.Models;
 
 namespace Semana4_mvc.Services
 {
     public class ProductService : IProductService
     {
         private static List<Product> products = new List<Product>();
+
+        private readonly MyDbContext _context;
+
+        public ProductService(MyDbContext context)
+        {
+            _context = context; 
+        }
 
         public void AddProduct(Product product)
         {
@@ -43,7 +51,7 @@ namespace Semana4_mvc.Services
 
         public List<Product> getProducts()
         {
-            return products;
+            return _context.Products.ToList();
         }
 
         public void UpdateProduct(Product product)
