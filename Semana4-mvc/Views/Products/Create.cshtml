@@ -1,5 +1,4 @@
-﻿@model Product
-
+﻿
 <h2>Create Product</h2>
 
 <div class="container">
@@ -16,6 +15,11 @@
             </div>
         </div>
         <div class="row">
+            <div class="col-lg-4">
+                <select id="selectedCategory" class="form-control"></select>
+            </div>
+        </div>
+        <div class="row">
             <div>
                 <button class="btn btn-primary" onclick="saveProduct()">Send</button>
             </div>
@@ -25,6 +29,26 @@
 </div>
 
 <script>
+
+    document.addEventListener("DOMContentLoaded", function(){
+        getCategories();
+    });
+
+    function getCategories(){
+        fetch('/Category/getAll')
+            .then(res => res.json() )
+            .then(response => {
+                var selectIds = document.getElementById("selectedCategory");
+                selectIds.innerHTML = "";
+                var options = "";
+                response.forEach(item => {
+                    options += `<option value="${item.id}">${item.name}</option>`;
+                });
+
+                selectIds.innerHTML = options;
+            })
+    }
+
     function saveProduct(){
         
         let nameInput = document.getElementById('name').value;

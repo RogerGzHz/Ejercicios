@@ -7,9 +7,9 @@ namespace Semana4_mvc.Services
     {
         private static List<Product> products = new List<Product>();
 
-        private readonly MyDbContext _context;
+        private readonly Data.MyDbContext _context;
 
-        public ProductService(MyDbContext context)
+        public ProductService(Data.MyDbContext context)
         {
             _context = context; 
         }

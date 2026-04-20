@@ -7,10 +7,12 @@ namespace Semana4_mvc.Controllers
     public class ProductsController : Controller
     {
         IProductService _productServices;
+        ICategoryService _categoryService;
 
-        public ProductsController(IProductService productServices)
+        public ProductsController(IProductService productServices, ICategoryService categoryService)
         {
             _productServices = productServices;
+            _categoryService = categoryService;
         }
 
         public ActionResult Index()
@@ -27,7 +29,9 @@ namespace Semana4_mvc.Controllers
 
         public ActionResult Create()
         {
-            return View();
+            var categories = _categoryService.GetCategories();         
+
+            return View(categories);
         }
 
         [HttpPost]
