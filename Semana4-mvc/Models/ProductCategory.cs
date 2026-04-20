@@ -10,6 +10,4 @@ public partial class ProductCategory
     public int CategoryId { get; set; }
 
     public virtual Category Product { get; set; } = null!;
-
-    public virtual Product ProductNavigation { get; set; } = null!;
 }

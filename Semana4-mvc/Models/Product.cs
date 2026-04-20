@@ -1,17 +1,19 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System;
+using System.Collections.Generic;
 
-namespace Semana4_mvc.Models
+namespace Semana4_mvc.Models;
+
+public partial class Product
 {
-    public class Product
-    {
-        public int Id { get; set; }
+    public int Id { get; set; }
 
-        [Required(ErrorMessage = "Name is required")]
-        public string Name { get; set; }
+    public string Name { get; set; } = null!;
 
-        [Range(1, 10000, ErrorMessage = "Invalid price")]
-        public decimal Price { get; set; }
+    public decimal Price { get; set; }
 
-        public int Stock { get; set; }
-    }
+    public int Stock { get; set; }
+
+    public virtual ICollection<OrderDetail> OrderDetails { get; set; } = new List<OrderDetail>();
+
+    public virtual ICollection<Category> Categories { get; set; } = new List<Category>();
 }
